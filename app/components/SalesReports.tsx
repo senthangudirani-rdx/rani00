@@ -1,0 +1,23 @@
+'use client';
+import {useState} from 'react';
+import {supabase} from '../lib/supabaseClient';
+import {cashByPeriod,type CashEvent,salesByPeriod,productProfit,csvCell,type DatedOrder} from '../lib/finance';
+export default function SalesReports(){
+  const [from,setFrom]=useState(''),[to,setTo]=useState(''),[kind,setKind]=useState('daily'),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+  const [rows,setRows]=useState<Record<string,unknown>[]>([]);
+  async function load(){if(!from||!to||from>to){setError('Choose a valid date range.');return;}setBusy(true);setError('');try{
+    if(kind==='cash'){
+      const events:CashEvent[]=[];
+      for(let offset=0;;offset+=1000){const {data,error}=await supabase.from('payment_events').select('kind,amount_paise,created_at').gte('created_at',from+'T00:00:00+05:30').lte('created_at',to+'T23:59:59.999+05:30').order('event_id').range(offset,offset+999);if(error)throw error;events.push(...data);if(data.length<1000)break;}
+      setRows(cashByPeriod(events).map(row=>({Date:row.period,'Cash received INR':(row.receipts/100).toFixed(2),'Refunds INR':(row.refunds/100).toFixed(2),'Net cash INR':(row.netCash/100).toFixed(2)})));return;
+    }
+    const orders:DatedOrder[]=[];
+    for(let offset=0;;offset+=1000){const {data,error}=await supabase.from('orders').select('id,created_at,total_paise,subtotal_paise,shipping_paise,tax_paise,cogs_paise,returned_cogs_paise,refunded_paise,payment_status,status,sales_channel,received_paise').gte('created_at',`${from}T00:00:00+05:30`).lte('created_at',`${to}T23:59:59.999+05:30`).order('id').range(offset,offset+999);if(error)throw error;orders.push(...data);if(data.length<1000)break;}
+    if(kind==='product'){
+      const lines:{order_id:string;name:string;quantity:number;line_total_paise:number;line_cost_paise:number}[]=[];
+      for(let start=0;start<orders.length;start+=100){const ids=orders.slice(start,start+100).map(o=>o.id);for(let offset=0;;offset+=1000){const {data,error}=await supabase.from('order_items').select('order_id,name,quantity,line_total_paise,line_cost_paise,returned_cost_paise').in('order_id',ids).order('id').range(offset,offset+999);if(error)throw error;lines.push(...data);if(data.length<1000)break;}}
+      setRows(productProfit(orders,lines).map(row=>({Product:row.name,Quantity:row.quantity,'Net Sales INR':(row.revenue/100).toFixed(2),'COGS INR':(row.cogs/100).toFixed(2),'Gross Profit INR':(row.grossProfit/100).toFixed(2)})));
+    }else setRows(salesByPeriod(orders,kind==='monthly').map(row=>({Period:row.period,'Receipts INR':(row.receipts/100).toFixed(2),'Refunds INR':(row.refunds/100).toFixed(2),'Net Sales INR':(row.revenue/100).toFixed(2),'COGS INR':(row.cogs/100).toFixed(2),'Gross Profit INR':(row.grossProfit/100).toFixed(2),'Outstanding INR':(row.outstanding/100).toFixed(2)})));
+  }catch{setError('Reports unavailable. Check your session and database migration.');setRows([]);}finally{setBusy(false);}}
+  return <section className="admin-panel"><h2>Sales Reports</h2><p>Grouped by order creation date in India time. Product profit excludes shipping and operating expenses. Refunds are allocated proportionally; cash reports use payment/refund ledger recording dates independently of order dates. Bank settlement dates are unavailable. These are management reports.</p><div className="admin-toolbar"><label>From<input type="date" value={from} onChange={e=>setFrom(e.target.value)} /></label><label>To<input type="date" value={to} onChange={e=>setTo(e.target.value)} /></label><label>Report<select value={kind} onChange={e=>setKind(e.target.value)}><option value="cash">Daily Cash Ledger</option><option value="daily">Daily Sales</option><option value="monthly">Monthly Sales</option><option value="product">Product Profit</option></select></label><button disabled={busy} className="admin-btn" onClick={load}>{busy?'Loading…':'Load Report'}</button></div>{error&&<p role="alert">{error}</p>}{rows.length>0&&<><button className="admin-btn" onClick={()=>{const headers=Object.keys(rows[0]);const csv=[headers.map(csvCell).join(','),...rows.map(row=>headers.map(key=>csvCell(row[key])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='rani-sales.csv';a.click();URL.revokeObjectURL(url);}}>Export CSV</button><table className="admin-table"><thead><tr>{Object.keys(rows[0]).map(key=><th key={key}>{key}</th>)}</tr></thead><tbody>{rows.map((row,index)=><tr key={index}>{Object.values(row).map((value,i)=><td key={i}>{String(value)}</td>)}</tr>)}</tbody></table></>}</section>;
+}

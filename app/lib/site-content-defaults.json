@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "texts": {
+    "brandName": "RANI LOGISTICS",
+    "brandLabel": "LOGISTICS",
+    "logo": "/rani-logo.png",
+    "topbar": "India · Domestic & International Trade",
+    "topbarNote": "Website Preview",
+    "heroEyebrow": "AGRICULTURE · MANUFACTURING · GLOBAL TRADE",
+    "heroTitle": "From Indian Roots\nto Global Markets.",
+    "heroDescription": "Connecting agricultural and manufactured products with domestic customers and international buyers through reliable trade and logistics coordination.",
+    "heroFeatures": "Indian Sourcing · Flexible Packaging · Global Trade",
+    "heroImage": "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2000&q=85",
+    "marketTitle": "Where are you buying from?",
+    "marketDescription": "View illustrative order quantities for your market.",
+    "categoriesEyebrow": "OUR BUSINESS",
+    "categoriesTitle": "Explore Our Product Categories",
+    "categoriesDescription": "Discover our agricultural, natural and manufactured product range.",
+    "productsEyebrow": "PRODUCT CATALOGUE",
+    "productsTitle": "Discover Our Products",
+    "productsDescription": "Browse products and request domestic or international quotations.",
+    "sourcingTitle": "Illustrative Sourcing Range",
+    "sourcingDescription": "The examples below describe sourcing possibilities. Current product availability and sales options are listed above.",
+    "sourcingNote": "Preview catalogue. Product availability, photographs, specifications and minimum order quantities require confirmation.",
+    "aboutEyebrow": "ABOUT RANI LOGISTICS",
+    "aboutTitle": "Building Connections Beyond Borders.",
+    "aboutParagraph1": "RANI Logistics is a developing business focused on agricultural sourcing, natural products, manufacturing, merchant trading and logistics coordination.",
+    "aboutParagraph2": "Our objective is to connect Indian products with domestic and international markets through transparent communication and flexible business solutions.",
+    "aboutImage": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",
+    "aboutImageTitle": "Rooted in India.",
+    "aboutImageCaption": "Focused on Global Opportunities.",
+    "aboutFeatures": "Agricultural and Natural Products\nOwn-Brand and Supplier-Based Products\nDomestic and International Trade\nFlexible Packaging Options\nPartner-Based Logistics Services",
+    "servicesEyebrow": "LOGISTICS SOLUTIONS",
+    "servicesTitle": "Connecting Your Business to the World",
+    "servicesDescription": "Transportation and trade services arranged through logistics partners.",
+    "processEyebrow": "HOW IT WORKS",
+    "processTitle": "Simple Steps to Start Trading",
+    "ctaEyebrow": "LET’S WORK TOGETHER",
+    "ctaTitle": "Your Partner in Global Trade.",
+    "ctaDescription": "Looking for Indian products or logistics support?",
+    "contactEyebrow": "CONTACT US",
+    "contactTitle": "Let’s Discuss Your Requirements.",
+    "contactDescription": "Connect with RANI Logistics for product inquiries, bulk orders, export opportunities and logistics support.",
+    "company": "RANI Logistics",
+    "address": "Nagaram, Pudukkottai District, Tamil Nadu, India",
+    "email": "senthangudirani@gmail.com",
+    "whatsapp": "+91 7010099698",
+    "footerDescription": "Agriculture, Manufacturing, Merchant Trading and Logistics Coordination.",
+    "footerLocation": "Tamil Nadu, India",
+    "footerNote": "Frontend Demonstration",
+    "copyright": "© 2026 RANI Logistics.",
+    "footerTagline": "Designed for Domestic & Global Trade",
+    "contactPageTitle": "Contact RANI Logistics",
+    "contactPageDescription": "For product quantities, export destinations and samples, submit a quotation request from the product catalogue.",
+    "servicesPageTitle": "Logistics & Trading Services",
+    "servicesPageDescription": "RANI Logistics coordinates agricultural trading, export supply and domestic distribution."
+  },
+  "sections": {
+    "hero": true,
+    "market": true,
+    "categories": true,
+    "catalogue": true,
+    "sourcing": true,
+    "about": true,
+    "services": true,
+    "process": true,
+    "cta": true,
+    "contact": true,
+    "footer": true
+  },
+  "sourcing": [
+    {
+      "id": "source-1",
+      "visible": true,
+      "name": "Fresh Onion",
+      "category": "Agriculture",
+      "image": "/products/onion.jpg",
+      "pack": "Mesh Bags",
+      "india": "10 kg",
+      "export": "500 kg",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-2",
+      "visible": true,
+      "name": "Fresh Tomato",
+      "category": "Agriculture",
+      "image": "/products/tomato.jpg",
+      "pack": "Crates / Cartons",
+      "india": "10 kg",
+      "export": "500 kg",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-3",
+      "visible": true,
+      "name": "Green Chilli",
+      "category": "Agriculture",
+      "image": "/products/green-chilli.jpg",
+      "pack": "Export Cartons",
+      "india": "5 kg",
+      "export": "100 kg",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-4",
+      "visible": true,
+      "name": "Drumstick",
+      "category": "Agriculture",
+      "image": "/products/drumstick.jpg",
+      "pack": "Cartons",
+      "india": "5 kg",
+      "export": "100 kg",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-5",
+      "visible": true,
+      "name": "Fresh Coconut",
+      "category": "Agriculture",
+      "image": "/products/coconut.jpg",
+      "pack": "Bags / Bulk",
+      "india": "25 Pieces",
+      "export": "1000 Pieces",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-6",
+      "visible": true,
+      "name": "Moringa Leaf Powder",
+      "category": "Natural",
+      "image": "/products/moringa-powder.jpg",
+      "pack": "100 g / 250 g / 1 kg / 25 kg",
+      "india": "100 g",
+      "export": "25 kg",
+      "origin": "India",
+      "details": "Machine-Dried Moringa Leaf Powder"
+    },
+    {
+      "id": "source-7",
+      "visible": true,
+      "name": "Turmeric Powder",
+      "category": "Natural",
+      "image": "/products/turmeric-powder.jpg",
+      "pack": "100 g / 1 kg / 25 kg",
+      "india": "100 g",
+      "export": "25 kg",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-8",
+      "visible": true,
+      "name": "Cold Pressed Coconut Oil",
+      "category": "Natural",
+      "image": "/products/coconut-oil.jpg",
+      "pack": "500 ml / 1 L / 5 L",
+      "india": "1 L",
+      "export": "25 L",
+      "origin": "India",
+      "details": "Traditional Wood-Pressed Coconut Oil"
+    },
+    {
+      "id": "source-9",
+      "visible": true,
+      "name": "Groundnut Oil",
+      "category": "Natural",
+      "image": "/products/groundnut-oil.jpg",
+      "pack": "1 L / 5 L / Bulk",
+      "india": "1 L",
+      "export": "25 L",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-10",
+      "visible": true,
+      "name": "Coconut Oil Soap",
+      "category": "Personal Care",
+      "image": "/products/coconut-soap.jpg",
+      "pack": "Individual / Bulk",
+      "india": "1 Piece",
+      "export": "500 Pieces",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-11",
+      "visible": true,
+      "name": "Natural Soap",
+      "category": "Personal Care",
+      "image": "/products/natural-soap.jpg",
+      "pack": "Individual / Bulk",
+      "india": "1 Piece",
+      "export": "500 Pieces",
+      "origin": "India",
+      "details": "Soap product – composition and packaging details"
+    },
+    {
+      "id": "source-12",
+      "visible": true,
+      "name": "Natural Wood Ash Powder",
+      "category": "Home Cleaning",
+      "image": "/products/wood-ash.jpg",
+      "pack": "250 g / 1 kg / 5 kg",
+      "india": "250 g",
+      "export": "25 kg",
+      "origin": "India",
+      "details": "Natural Wood Ash – Cleaning Use Only"
+    },
+    {
+      "id": "source-13",
+      "visible": true,
+      "name": "Detergent Powder",
+      "category": "Home Cleaning",
+      "image": "/products/detergent-powder.jpg",
+      "pack": "500 g / 1 kg / 5 kg",
+      "india": "500 g",
+      "export": "25 kg",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-14",
+      "visible": true,
+      "name": "Detergent Soap",
+      "category": "Home Cleaning",
+      "image": "/products/detergent-soap.jpg",
+      "pack": "Individual / Bulk",
+      "india": "1 Piece",
+      "export": "500 Pieces",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-15",
+      "visible": true,
+      "name": "Dishwashing Powder",
+      "category": "Home Cleaning",
+      "image": "/products/dishwashing-powder.jpg",
+      "pack": "250 g / 1 kg / 5 kg",
+      "india": "250 g",
+      "export": "25 kg",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-16",
+      "visible": true,
+      "name": "Dishwashing Liquid",
+      "category": "Home Cleaning",
+      "image": "/products/dishwashing-liquid.jpg",
+      "pack": "500 ml / 1 L / 5 L",
+      "india": "500 ml",
+      "export": "25 L",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    },
+    {
+      "id": "source-17",
+      "visible": true,
+      "name": "Detergent Liquid",
+      "category": "Home Cleaning",
+      "image": "/products/detergent-liquid.jpg",
+      "pack": "500 ml / 1 L / 5 L",
+      "india": "500 ml",
+      "export": "25 L",
+      "origin": "India",
+      "details": "Product-Specific Quality Specifications"
+    }
+  ],
+  "categories": [
+    {
+      "id": "category-1",
+      "visible": true,
+      "name": "Agricultural Products",
+      "filter": "Agriculture",
+      "image": "/products/onion.jpg",
+      "description": "Fresh vegetables and agricultural produce sourced from India."
+    },
+    {
+      "id": "category-2",
+      "visible": true,
+      "name": "Food & Natural Products",
+      "filter": "Natural",
+      "image": "/products/moringa-powder.jpg",
+      "description": "Natural plant powders and traditionally processed edible oils."
+    },
+    {
+      "id": "category-3",
+      "visible": true,
+      "name": "Personal Care Products",
+      "filter": "Personal Care",
+      "image": "/products/coconut-soap.jpg",
+      "description": "Explore our range of personal care and soap products."
+    },
+    {
+      "id": "category-4",
+      "visible": true,
+      "name": "Home Cleaning Products",
+      "filter": "Home Cleaning",
+      "image": "/products/wood-ash.jpg",
+      "description": "Household cleaning products and bulk supply options."
+    }
+  ],
+  "services": [
+    {
+      "id": "service-1",
+      "visible": true,
+      "number": "01",
+      "title": "Air Freight",
+      "description": "Air cargo coordination through logistics partners.",
+      "action": "quote"
+    },
+    {
+      "id": "service-2",
+      "visible": true,
+      "number": "02",
+      "title": "Sea Freight",
+      "description": "International ocean freight and bulk cargo coordination.",
+      "action": "quote"
+    },
+    {
+      "id": "service-3",
+      "visible": true,
+      "number": "03",
+      "title": "Road Transportation",
+      "description": "Domestic transportation and distribution support.",
+      "action": "quote"
+    },
+    {
+      "id": "service-4",
+      "visible": true,
+      "number": "04",
+      "title": "Customs Clearance Assistance",
+      "description": "Documentation and authorized partner coordination.",
+      "action": "quote"
+    },
+    {
+      "id": "service-5",
+      "visible": true,
+      "number": "05",
+      "title": "Warehousing",
+      "description": "Storage solutions arranged through service partners.",
+      "action": "quote"
+    },
+    {
+      "id": "service-6",
+      "visible": true,
+      "number": "06",
+      "title": "Export Packaging",
+      "description": "Packaging coordination for domestic and export requirements.",
+      "action": "quote"
+    },
+    {
+      "id": "service-7",
+      "visible": true,
+      "number": "07",
+      "title": "Freight Quotation",
+      "description": "Request estimated transportation and freight costs.",
+      "action": "quote"
+    },
+    {
+      "id": "service-8",
+      "visible": true,
+      "number": "08",
+      "title": "Shipment Status",
+      "description": "Planned account-based shipment status updates.",
+      "action": "status"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "visible": true,
+      "number": "01",
+      "title": "Explore Products",
+      "description": "Browse our product catalogue."
+    },
+    {
+      "id": "step-2",
+      "visible": true,
+      "number": "02",
+      "title": "Request Quotation",
+      "description": "Share your quantity and requirements."
+    },
+    {
+      "id": "step-3",
+      "visible": true,
+      "number": "03",
+      "title": "Confirm Details",
+      "description": "Review pricing and shipping arrangements."
+    },
+    {
+      "id": "step-4",
+      "visible": true,
+      "number": "04",
+      "title": "Order & Delivery",
+      "description": "Coordinate preparation and transportation."
+    }
+  ]
+}

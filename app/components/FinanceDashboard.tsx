@@ -1,0 +1,24 @@
+'use client';
+import {useRef,useState,type FormEvent} from 'react';
+import WholesaleSales from './WholesaleSales';
+import {supabase} from '../lib/supabaseClient';
+import {financeSummary,csvCell,type FinanceOrder} from '../lib/finance';
+export default function FinanceDashboard(){
+  const expenseAttempt=useRef<{payload:string;key:string}|null>(null);
+  const [from,setFrom]=useState(''),[to,setTo]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+  const [summary,setSummary]=useState<ReturnType<typeof financeSummary>|null>(null);
+  async function load(){if(!from||!to||from>to){setMessage('Choose a valid date range.');return;}setBusy(true);setMessage('');try{
+    const orders:FinanceOrder[]=[],expenses:{category:string;amount_paise:number}[]=[];
+    for(let offset=0;;offset+=1000){const {data,error}=await supabase.from('orders').select('total_paise,subtotal_paise,shipping_paise,tax_paise,cogs_paise,returned_cogs_paise,refunded_paise,payment_status,status,sales_channel,received_paise').gte('created_at',`${from}T00:00:00+05:30`).lte('created_at',`${to}T23:59:59.999+05:30`).order('id').range(offset,offset+999);if(error)throw error;orders.push(...data);if(data.length<1000)break;}
+    for(let offset=0;;offset+=1000){const {data,error}=await supabase.from('expenses').select('category,amount_paise').gte('occurred_on',from).lte('occurred_on',to).order('id').range(offset,offset+999);if(error)throw error;expenses.push(...data);if(data.length<1000)break;}
+    setSummary(financeSummary(orders,expenses));
+  }catch{setMessage('Could not load financial records. Apply migrations 003–005 and check your session.');setSummary(null);}finally{setBusy(false);}}
+  async function expense(event:FormEvent<HTMLFormElement>){event.preventDefault();if(busy)return;const form=event.currentTarget,data=new FormData(form);const amount=Number(data.get('amount'));if(!Number.isFinite(amount)||amount<=0){setMessage('Enter a positive amount.');return;}setBusy(true);try{
+    const args={p_category:String(data.get('category')),p_description:String(data.get('description')),p_date:String(data.get('date')),p_amount:Math.round(amount*100)};
+    const payload=JSON.stringify(args);if(expenseAttempt.current?.payload!==payload)expenseAttempt.current={payload,key:crypto.randomUUID()};
+    const {error}=await supabase.rpc('admin_record_expense',{...args,p_key:expenseAttempt.current.key});if(error)throw error;
+    setMessage('Expense saved. Refresh the report to include it.');form.reset();expenseAttempt.current=null;
+  }catch{setMessage('Expense could not be confirmed. Check migration 007 and your session; retry the same details safely.');}finally{setBusy(false);}}
+
+  return <section className="admin-panel"><h2>Finance & Accounting</h2><p>Reports use order creation dates (India time) and expense dates. Retail is recognized when paid; supplied wholesale sales accrue with separate receipts. taxes excluded from revenue; unpaid amounts are not cash. Use Daily Cash Ledger for receipt/refund dates. Refunds use proportional sale/tax allocation. Procurement purchases are shown separately from snapshot cost of goods to avoid double counting. These are not statutory tax reports.</p><div className="admin-toolbar"><label>From<input type="date" value={from} onChange={e=>setFrom(e.target.value)} /></label><label>To<input type="date" value={to} onChange={e=>setTo(e.target.value)} /></label><button className="admin-btn" disabled={busy} onClick={load}>Load Report</button></div>{message&&<p role="status">{message}</p>}{summary&&<><div className="admin-grid">{Object.entries(summary).map(([key,value])=><div key={key} className="admin-card"><span>{key.replace(/([A-Z])/g,' $1')}</span><strong style={{display:'block'}}>₹{(value/100).toFixed(2)}</strong></div>)}</div><button className="admin-btn" onClick={()=>{const blob=new Blob(['Metric,INR\r\n'+Object.entries(summary).map(([key,value])=>[csvCell(key),csvCell((value/100).toFixed(2))].join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`rani-finance-${from}-${to}.csv`;a.click();URL.revokeObjectURL(url);}}>Export CSV</button></>}<h3>Record Purchase or Expense</h3><form className="form-stack" onSubmit={expense}><label>Date<input name="date" type="date" required /></label><label>Category<select name="category">{['purchase','packaging','transportation','shipping','manufacturing','gateway_fees','other'].map(value=><option key={value}>{value}</option>)}</select></label><label>Description<input name="description" maxLength={1000} required /></label><label>Amount (INR)<input name="amount" type="number" min="0.01" step="0.01" required /></label><button disabled={busy} className="admin-btn">Save Expense</button></form><WholesaleSales /></section>;
+}

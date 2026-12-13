@@ -1,0 +1,33 @@
+// Run against the local production server. Reads live public data, never creates records.
+import assert from 'node:assert/strict';
+import { readdir, mkdir, writeFile } from 'node:fs/promises';
+import { createClient } from '@supabase/supabase-js';
+import { publicProductFields } from '../app/lib/product.ts';
+const base = process.env.TEST_BASE_URL ?? 'http://127.0.0.1:3101';
+const results = [];
+async function check(name, fn) { try { await fn(); results.push({name,status:'passed'}); console.log(`PASS ${name}`); } catch (error) { results.push({name,status:'failed',error:error.message}); console.log(`FAIL ${name}: ${error.message}`); } }
+const get = (path,options={})=>fetch(new URL(path,base),{...options,signal:AbortSignal.timeout(20000)});
+for (const path of ['/','/products','/cart','/checkout','/contact','/services','/order-confirmation','/login']) await check(`Public route ${path}`,async()=>assert.equal((await get(path)).status,200));
+for (const path of ['/admin','/admin/finance']) await check(`Unauthenticated route ${path}`,async()=>{const r=await get(path,{redirect:'manual'});assert.equal(r.status,307);assert.match(r.headers.get('location'),/\/login$/);assert.match(r.headers.get('cache-control'),/no-store/);});
+for (const path of ['/api/orders/status','/api/payments/verify']) await check(`Reject unauthorized ${path}`,async()=>{const r=await get(path,{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify({id:crypto.randomUUID(),token:crypto.randomUUID()})});assert.ok([400,404].includes(r.status));});
+await check('Unconfigured checkout does not create an order',async()=>{assert.ok(!process.env.RAZORPAY_KEY_SECRET,'This test requires an unconfigured payment environment');const r=await get('/api/checkout',{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:'{}'});assert.equal(r.status,503);assert.match((await r.json()).error,/not configured/i);});
+await check('Unsigned webhook is rejected',async()=>{const r=await get('/api/payments/webhook',{method:'POST',body:'{}'});assert.ok([400,500,503].includes(r.status));});
+await check('Private API errors prohibit caching and hide internal details',async()=>{const r=await get('/api/orders/status',{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:'null'});assert.equal(r.status,404);assert.match(r.headers.get('cache-control')??'',/no-store/);assert.equal(r.headers.get('x-content-type-options'),'nosniff');assert.equal((await r.json()).error,'Order not found or temporarily unavailable.');});
+const images=await readdir(new URL('../public/products/',import.meta.url));
+await check('Local logo and all product image files load',async()=>{for(const path of ['/rani-logo.png',...images.map(file=>`/products/${file}`)]){const r=await get(path,{method:'HEAD'});assert.equal(r.status,200,path);assert.match(r.headers.get('content-type')??'',/^image\//,path);}});
+const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false}});
+let products=[];
+await check('Live public catalogue exposes expected columns',async()=>{const {data,error}=await db.from('products').select(publicProductFields).eq('active',true).limit(100);assert.equal(error,null);products=data;});
+await check('Live product cost is private',async()=>{const {error}=await db.from('products').select('cost').limit(1);assert.equal(error?.code,'42501');});
+for(const table of ['quotation_requests','orders','order_items','expenses','payment_events','notification_events','store_settings'])await check(`Live anonymous access denied: ${table}`,async()=>{const {error}=await db.from(table).select('*').limit(1);assert.equal(error?.code,'42501');});
+await check('Live admin product function rejects anonymous users',async()=>{const {error}=await db.rpc('admin_products');assert.equal(error?.code,'42501');});
+await check('Live order creation function rejects anonymous users',async()=>{const {error}=await db.rpc('create_retail_order',{p_key:null,p_hash:null,p_customer:null,p_items:null});assert.equal(error?.code,'42501');});
+await check('Live quotation function rejects invalid input without saving',async()=>{const {error}=await db.rpc('submit_quotation',{p_key:null,p_payload:null});assert.equal(error?.code,'22023');});
+if(products.length)await check('Live product detail renders catalogue data',async()=>{const r=await get(`/products/${products[0].id}`);assert.equal(r.status,200);assert.ok((await r.text()).includes('Domestic MOQ'));});
+const urls=products.flatMap(p=>[p.photo_url,...(Array.isArray(p.images)?p.images:[])]).filter(Boolean);
+const host=new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).host;
+await check('Configured Supabase product images respond',async()=>{for(const url of new Set(urls)){const parsed=new URL(url);assert.equal(parsed.protocol,'https:');assert.equal(parsed.host,host,'External image needs separate verification');const r=await fetch(parsed,{method:'HEAD',signal:AbortSignal.timeout(15000)});assert.equal(r.status,200);assert.match(r.headers.get('content-type')??'',/^image\//);}});
+await mkdir(new URL('../test-results/',import.meta.url),{recursive:true});
+await writeFile(new URL('../test-results/runtime.json',import.meta.url),JSON.stringify({runAt:new Date().toISOString(),activeProductsChecked:products.length,configuredImagesChecked:new Set(urls).size,results},null,2));
+console.log(`${results.filter(r=>r.status==='passed').length}/${results.length} checks passed; ${products.length} active products, ${new Set(urls).size} configured images.`);
+if(results.some(r=>r.status==='failed'))process.exitCode=1;

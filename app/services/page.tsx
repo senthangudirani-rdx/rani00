@@ -1,0 +1,5 @@
+'use client';
+import Link from 'next/link';
+import WebsiteBrand from '../components/WebsiteBrand';
+import {useWebsiteContent} from '../components/WebsiteContentProvider';
+export default function ServicesPage(){const {texts,services}=useWebsiteContent();return <div className="pd-page"><header className="pd-header"><div className="pd-shell"><WebsiteBrand/><nav aria-label="Main navigation"><Link href="/products">Products</Link><Link href="/contact">Contact</Link><Link href="/cart">Cart</Link></nav></div></header><main className="pd-shell section"><span className="pd-small-label">{texts.servicesEyebrow}</span><h1>{texts.servicesPageTitle}</h1><p>{texts.servicesPageDescription}</p><div className="service-grid">{services.filter(service=>service.visible).map(service=><article className="service-card" key={service.id}><div className="service-number">{service.number}</div><h2>{service.title}</h2><p>{service.description}</p><Link href="/contact">Discuss your requirements →</Link></article>)}</div><Link className="btn primary" href="/contact">Contact Us</Link> <Link href="/products">Browse Products</Link></main></div>;}
